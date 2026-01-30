@@ -23,6 +23,21 @@
         { "name": "Bird Feeder Cam (Alt)", "url": "https://www.youtube.com/watch?v=Q6zH9xe3Mvc" },
         { "name": "Fruit Feeder Cam (Alt)", "url": "https://www.youtube.com/watch?v=WtoxxHADnGk" }
       ]
+    },
+    {
+      "id": "bald-eagles",
+      "name": "Bald Eagle Live Feeds",
+      "items": [
+        { "name": "Big Bear Bald Eagles", "url": "https://www.youtube.com/watch?v=B4-L2nfGcuE" },
+        { "name": "Southwest Florida Eagle Cam", "url": "https://www.youtube.com/watch?v=W0Y2SNbAWBo" },
+        { "name": "Duke Farms Eagle Cam", "url": "https://www.youtube.com/watch?v=TnZGfr_IYl4" },
+        { "name": "ND-LEEF Bald Eagle Cam", "url": "https://www.youtube.com/watch?v=2XcF0aU0ewc" },
+        { "name": "American Eagle Foundation NEFL PTZ Cam 1", "url": "https://www.youtube.com/watch?v=4eMBHKBVkos" },
+        { "name": "Iroquois NWR Bald Eagle Cam", "url": "https://www.youtube.com/watch?v=tOa3f2cS9yc" },
+        { "name": "Two Harbors Eagle Cam", "url": "https://www.youtube.com/watch?v=E5T2eHM8tcI" },
+        { "name": "West End Eagle Cam", "url": "https://www.youtube.com/watch?v=RmmAzrAkKqI" },
+        { "name": "Sauces Eagle Cam (Channel Islands)", "url": "https://www.youtube.com/watch?v=rnTsOesC6hE" }
+      ]
     }
   ]
 }

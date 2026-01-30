@@ -113,6 +113,8 @@ const streamCountSel = document.getElementById('streamCount');
 const filterSel = document.getElementById('filterMode');
 const intensity = document.getElementById('intensity');
 const hoverUnmute = document.getElementById('hoverUnmute');
+const playAllBtn = document.getElementById('playAll');
+const fitToggleBtn = document.getElementById('fitToggle');
 
 const openLibraryBtn = document.getElementById('openLibrary');
 const closeLibraryBtn = document.getElementById('closeLibrary');
@@ -608,6 +610,25 @@ streamCountSel.addEventListener('change', ()=>{
   rebuildGrid(n);
 });
 
+let isFill = false;
+function applyFitMode(){
+  document.body.classList.toggle('fill-mode', isFill);
+  fitToggleBtn.textContent = isFill ? 'FILL' : 'FIT';
+}
+
+fitToggleBtn.addEventListener('click', ()=>{
+  isFill = !isFill;
+  applyFitMode();
+});
+
+playAllBtn.addEventListener('click', ()=>{
+  tiles.forEach((t)=>{
+    try {
+      t.player?.playVideo?.();
+    } catch {}
+  });
+});
+
 // -----------------------------
 // Library modal + persistence
 // -----------------------------
@@ -838,10 +859,12 @@ if (location.protocol === 'file:') {
 // Init
 applyFilter(filterSel.value);
 document.documentElement.style.setProperty('--video-opacity', String(Number(intensity.value) / 100));
+applyFitMode();
 initLibrary().then(()=>{
   rebuildGrid(Number(streamCountSel.value));
   if (ytReady) initPlayers();
 });
+
 
 // -----------------------------
 // UI fade on idle

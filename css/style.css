@@ -239,7 +239,7 @@ body.ui-hidden .plate{
   70%{ transform:translate(.4px,.8px) }
 }
 
-.videoWrap{position:absolute; inset:0; background:#000;}
+.videoWrap{position:absolute; inset:0; background:#000; overflow:hidden;}
 
 /* YouTube player container */
 .player{
@@ -247,6 +247,19 @@ body.ui-hidden .plate{
   width:100%; height:100%;
   filter: var(--video-filter);
   opacity: var(--video-opacity);
+}
+.player iframe{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+}
+body.fill-mode .player{
+  /* Fill height, crop sides (assumes 16:9 video) */
+  height:100%;
+  width:200%;
+  left:-50%;
 }
 
 /* HUD overlay */
