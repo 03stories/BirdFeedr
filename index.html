@@ -66,18 +66,34 @@
       <div class="modalBody">
         <div class="panel">
           <div class="panelHeader">
-            <div>AVAILABLE STREAMS (used by SWAP)</div>
-            <div class="libraryControls">
-              <select id="builtinLibrary" class="tileSelect" aria-label="Built-in libraries"></select>
-              <button class="btn" id="loadLibrary" title="Load selected library">LOAD</button>
-            </div>
+            <div>LIBRARIES</div>
           </div>
-          <div class="panelBody" id="libraryList"></div>
+          <div class="panelBody">
+            <div style="margin-bottom:12px;">
+              <div style="font-size:11px; opacity:.7; letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px;">Built-in</div>
+              <div class="libraryControls">
+                <select id="builtinLibrary" class="tileSelect" aria-label="Built-in libraries"></select>
+                <button class="btn" id="loadLibrary" title="Load selected library">LOAD</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <div style="font-size:11px; opacity:.7; letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px;">Your Libraries</div>
+              <div class="libraryControls">
+                <select id="customLibrary" class="tileSelect" aria-label="Custom libraries"></select>
+                <button class="btn" id="loadCustomLibrary" title="Load selected library">LOAD</button>
+                <button class="btn" id="deleteCustomLibrary" title="Delete selected library">DELETE</button>
+              </div>
+            </div>
+
+            <div style="font-size:11px; opacity:.7; letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px;">Current Library</div>
+            <div id="libraryList"></div>
+          </div>
         </div>
 
         <div class="panel">
           <div class="panelHeader">
-            <div>ADD / IMPORT</div>
+            <div>ADD SINGLE STREAM</div>
           </div>
           <div class="panelBody">
             <div class="field">
@@ -91,12 +107,21 @@
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
               <button class="btn" id="addStream">ADD</button>
               <button class="btn" id="exportLibrary">EXPORT</button>
-              <button class="btn" id="importLibrary">IMPORT</button>
             </div>
 
+            <div style="border-top:1px solid rgba(60,255,122,.12); margin:10px 0 12px;"></div>
+
+            <div style="font-size:11px; opacity:.7; letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px;">Import Full Library</div>
+            <div class="field">
+              <label for="libraryName">Library Name</label>
+              <input id="libraryName" placeholder="e.g. My Backyard Mix" />
+            </div>
             <div class="field">
               <label for="libraryJson">Library JSON (export/import)</label>
               <textarea id="libraryJson" placeholder='Paste exported JSON here, then click IMPORT'></textarea>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <button class="btn" id="importLibrary">IMPORT AS CUSTOM LIBRARY</button>
             </div>
 
             <div style="font-size:11px; opacity:.7; line-height:1.35;">

@@ -8,6 +8,8 @@ let DEFAULT_LIBRARY = [];
 let ACTIVE_BUILTIN_ID = null;
 
 const LS_KEY = 'birdcam_library_v2';
+const LS_CUSTOM_KEY = 'birdcam_custom_libraries_v1';
+const LS_ACTIVE_KEY = 'birdcam_active_library_v1';
 
 function parseYouTubeId(url){
   try{
@@ -87,10 +89,15 @@ let LIB = [];
 let libReadyResolve;
 const libReady = new Promise((resolve)=>{ libReadyResolve = resolve; });
 
+let CUSTOM_LIBRARIES = [];
+let ACTIVE_SOURCE = { type: 'builtin', id: null };
+
 async function initLibrary(){
   BUILTIN_LIBRARIES = await loadBuiltinLibraries();
   DEFAULT_LIBRARY = BUILTIN_LIBRARIES[0]?.items || [];
   ACTIVE_BUILTIN_ID = BUILTIN_LIBRARIES[0]?.id || null;
+  CUSTOM_LIBRARIES = loadCustomLibraries();
+  ACTIVE_SOURCE = loadActiveSource() || { type: 'builtin', id: ACTIVE_BUILTIN_ID };
   const stored = loadLibraryFromStorage();
   LIB = (stored && stored.length) ? stored : DEFAULT_LIBRARY;
   if (!stored && LIB.length) saveLibrary(LIB);
@@ -113,6 +120,9 @@ const modalBackdrop = document.getElementById('modalBackdrop');
 const libraryList = document.getElementById('libraryList');
 const builtinLibrarySel = document.getElementById('builtinLibrary');
 const loadLibraryBtn = document.getElementById('loadLibrary');
+const customLibrarySel = document.getElementById('customLibrary');
+const loadCustomLibraryBtn = document.getElementById('loadCustomLibrary');
+const deleteCustomLibraryBtn = document.getElementById('deleteCustomLibrary');
 
 const newName = document.getElementById('newName');
 const newUrl = document.getElementById('newUrl');
@@ -120,6 +130,7 @@ const addStreamBtn = document.getElementById('addStream');
 const exportBtn = document.getElementById('exportLibrary');
 const importBtn = document.getElementById('importLibrary');
 const libraryJson = document.getElementById('libraryJson');
+const libraryName = document.getElementById('libraryName');
 
 const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
 const origin = (location.origin && location.origin !== 'null') ? location.origin : '';
@@ -299,6 +310,71 @@ function renderBuiltinLibraries(){
     builtinLibrarySel.appendChild(opt);
   });
   if (ACTIVE_BUILTIN_ID) builtinLibrarySel.value = ACTIVE_BUILTIN_ID;
+}
+
+function loadCustomLibraries(){
+  const raw = localStorage.getItem(LS_CUSTOM_KEY);
+  if (!raw) return [];
+  try{
+    const parsed = JSON.parse(raw);
+    const libs = Array.isArray(parsed) ? parsed : parsed?.libraries;
+    return (libs || []).map((lib, idx)=>{
+      const id = String(lib?.id || `custom-${idx}`).trim() || `custom-${idx}`;
+      const name = String(lib?.name || id).trim() || id;
+      const items = normalizeLibrary(lib?.items || []);
+      return { id, name, items };
+    }).filter(l => l.items.length);
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomLibraries(){
+  localStorage.setItem(LS_CUSTOM_KEY, JSON.stringify({ libraries: CUSTOM_LIBRARIES }));
+}
+
+function loadActiveSource(){
+  const raw = localStorage.getItem(LS_ACTIVE_KEY);
+  if (!raw) return null;
+  try{
+    const parsed = JSON.parse(raw);
+    if (!parsed?.type || !parsed?.id) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function saveActiveSource(source){
+  localStorage.setItem(LS_ACTIVE_KEY, JSON.stringify(source));
+}
+
+function renderCustomLibraries(){
+  if (!customLibrarySel) return;
+  customLibrarySel.innerHTML = '';
+  if (!CUSTOM_LIBRARIES.length) {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = 'No custom libraries';
+    customLibrarySel.appendChild(opt);
+    customLibrarySel.disabled = true;
+    if (loadCustomLibraryBtn) loadCustomLibraryBtn.disabled = true;
+    if (deleteCustomLibraryBtn) deleteCustomLibraryBtn.disabled = true;
+    return;
+  }
+  CUSTOM_LIBRARIES.forEach((lib)=>{
+    const opt = document.createElement('option');
+    opt.value = lib.id;
+    opt.textContent = lib.name;
+    customLibrarySel.appendChild(opt);
+  });
+  customLibrarySel.disabled = false;
+  if (loadCustomLibraryBtn) loadCustomLibraryBtn.disabled = false;
+  if (deleteCustomLibraryBtn) deleteCustomLibraryBtn.disabled = false;
+
+  if (ACTIVE_SOURCE?.type === 'custom') {
+    customLibrarySel.value = ACTIVE_SOURCE.id;
+  }
 }
 
 function showError(t, msg){
@@ -603,6 +679,7 @@ function openLibrary(){
   modalBackdrop.style.display = 'flex';
   modalBackdrop.setAttribute('aria-hidden', 'false');
   renderBuiltinLibraries();
+  renderCustomLibraries();
   renderLibrary();
 }
 
@@ -622,6 +699,8 @@ loadLibraryBtn.addEventListener('click', ()=>{
   const lib = BUILTIN_LIBRARIES.find(l => l.id === id);
   if (!lib) return;
   ACTIVE_BUILTIN_ID = lib.id;
+  ACTIVE_SOURCE = { type: 'builtin', id: lib.id };
+  saveActiveSource(ACTIVE_SOURCE);
   LIB = lib.items.slice();
   saveLibrary(LIB);
   renderLibrary();
@@ -629,6 +708,32 @@ loadLibraryBtn.addEventListener('click', ()=>{
   tiles.forEach((t,i)=>{ t.libIndex = i % LIB.length; setTileLabel(t, t.libIndex); if (t.pickSelect) t.pickSelect.value = String(t.libIndex); });
   updateAllSelects();
   if (ytReady) initPlayers();
+});
+
+loadCustomLibraryBtn.addEventListener('click', ()=>{
+  const id = customLibrarySel?.value;
+  const lib = CUSTOM_LIBRARIES.find(l => l.id === id);
+  if (!lib) return;
+  ACTIVE_SOURCE = { type: 'custom', id: lib.id };
+  saveActiveSource(ACTIVE_SOURCE);
+  LIB = lib.items.slice();
+  saveLibrary(LIB);
+  renderLibrary();
+  tiles.forEach((t,i)=>{ t.libIndex = i % LIB.length; setTileLabel(t, t.libIndex); if (t.pickSelect) t.pickSelect.value = String(t.libIndex); });
+  updateAllSelects();
+  if (ytReady) initPlayers();
+});
+
+deleteCustomLibraryBtn.addEventListener('click', ()=>{
+  const id = customLibrarySel?.value;
+  if (!id) return;
+  CUSTOM_LIBRARIES = CUSTOM_LIBRARIES.filter(l => l.id !== id);
+  saveCustomLibraries();
+  if (ACTIVE_SOURCE?.type === 'custom' && ACTIVE_SOURCE.id === id) {
+    ACTIVE_SOURCE = { type: 'builtin', id: ACTIVE_BUILTIN_ID };
+    saveActiveSource(ACTIVE_SOURCE);
+  }
+  renderCustomLibraries();
 });
 
 addStreamBtn.addEventListener('click', ()=>{
@@ -652,7 +757,21 @@ addStreamBtn.addEventListener('click', ()=>{
 });
 
 exportBtn.addEventListener('click', ()=>{
-  libraryJson.value = JSON.stringify({ items: LIB.map(({name,url}) => ({name,url})) }, null, 2);
+  const currentName = (() => {
+    if (ACTIVE_SOURCE?.type === 'custom') {
+      return CUSTOM_LIBRARIES.find(l => l.id === ACTIVE_SOURCE.id)?.name || 'Current Library';
+    }
+    if (ACTIVE_SOURCE?.type === 'builtin') {
+      return BUILTIN_LIBRARIES.find(l => l.id === ACTIVE_SOURCE.id)?.name || 'Current Library';
+    }
+    return 'Current Library';
+  })();
+  const currentId = (ACTIVE_SOURCE?.id) || `local-${Date.now().toString(36)}`;
+  libraryJson.value = JSON.stringify({
+    id: currentId,
+    name: currentName,
+    items: LIB.map(({name,url}) => ({name,url}))
+  }, null, 2);
 });
 
 importBtn.addEventListener('click', ()=>{
@@ -662,12 +781,25 @@ importBtn.addEventListener('click', ()=>{
     const incoming = normalizeLibrary(items);
     if (!incoming.length) throw new Error('No valid streams found.');
 
-    // merge (dedupe by id)
-    const map = new Map(LIB.map(s => [s.id, s]));
-    for (const s of incoming) map.set(s.id, { name: s.name, url: s.url, id: s.id });
-    LIB = Array.from(map.values());
+    const parsedName = (!Array.isArray(parsed) && typeof parsed?.name === 'string') ? parsed.name : '';
+    const name = (libraryName?.value || '').trim() || parsedName.trim() || `Custom Library ${new Date().toLocaleString()}`;
+    const parsedId = (!Array.isArray(parsed) && typeof parsed?.id === 'string') ? parsed.id : '';
+    let id = parsedId.trim() || `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,6)}`;
+    if (CUSTOM_LIBRARIES.some(l => l.id === id)) {
+      id = `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,6)}`;
+    }
+    const newLib = { id, name, items: incoming };
 
+    CUSTOM_LIBRARIES.push(newLib);
+    saveCustomLibraries();
+    ACTIVE_SOURCE = { type: 'custom', id };
+    saveActiveSource(ACTIVE_SOURCE);
+
+    LIB = incoming.slice();
     saveLibrary(LIB);
+
+    if (libraryName) libraryName.value = '';
+    renderCustomLibraries();
     renderLibrary();
     updateAllSelects();
     if (ytReady) initPlayers();
