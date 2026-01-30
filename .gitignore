@@ -1,0 +1,7 @@
+.DS_Store
+
+# Local dev artifacts
+node_modules/
+
+# Editor/OS
+*.swp

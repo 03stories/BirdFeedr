@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BirdCams // Monitor Wall</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="left">
+      <h1>AVIAN SURVEILLANCE WALL // SECTOR 7</h1>
+      <div class="sub">LIVE FEEDS • RF CHAN 03 • CRT MODE: ON • AUDIO: MUTED BY DEFAULT</div>
+    </div>
+
+    <div class="right">
+      <div class="ctl">
+        <span>STREAMS</span>
+        <select id="streamCount">
+          <option value="2">2</option>
+          <option value="4" selected>4</option>
+          <option value="8">8</option>
+          <option value="16">16</option>
+        </select>
+      </div>
+
+      <div class="ctl">
+        <span>FILTER</span>
+        <select id="filterMode">
+          <option value="green" selected>GREEN</option>
+          <option value="bw">B&W</option>
+          <option value="color">COLOR</option>
+        </select>
+      </div>
+
+      <div class="ctl">
+        <span>INT</span>
+        <input id="intensity" type="range" min="60" max="110" value="93" />
+      </div>
+
+      <div class="ctl">
+        <span>HOVER AUDIO</span>
+        <input id="hoverUnmute" class="toggle" type="checkbox" checked />
+      </div>
+
+      <button class="btn" id="openLibrary">LIBRARY</button>
+
+      <div class="status"><span class="dot"></span>REC <span id="clock"></span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="hint" id="hint">Tip: some YouTube live cams disable embedding. Hit SWAP to cycle streams.</div>
+
+  <!-- Library Modal -->
+  <div class="modalBackdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Stream Library">
+      <div class="modalHeader">
+        <div class="title">STREAM LIBRARY</div>
+        <button class="btn" id="closeLibrary">CLOSE</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="panel">
+          <div class="panelHeader">
+            <div>AVAILABLE STREAMS (used by SWAP)</div>
+            <div class="libraryControls">
+              <select id="builtinLibrary" class="tileSelect" aria-label="Built-in libraries"></select>
+              <button class="btn" id="loadLibrary" title="Load selected library">LOAD</button>
+            </div>
+          </div>
+          <div class="panelBody" id="libraryList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panelHeader">
+            <div>ADD / IMPORT</div>
+          </div>
+          <div class="panelBody">
+            <div class="field">
+              <label for="newName">Name</label>
+              <input id="newName" placeholder="e.g. Owl box cam" />
+            </div>
+            <div class="field">
+              <label for="newUrl">YouTube URL</label>
+              <input id="newUrl" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <button class="btn" id="addStream">ADD</button>
+              <button class="btn" id="exportLibrary">EXPORT</button>
+              <button class="btn" id="importLibrary">IMPORT</button>
+            </div>
+
+            <div class="field">
+              <label for="libraryJson">Library JSON (export/import)</label>
+              <textarea id="libraryJson" placeholder='Paste exported JSON here, then click IMPORT'></textarea>
+            </div>
+
+            <div style="font-size:11px; opacity:.7; line-height:1.35;">
+              Notes:
+              <ul style="margin:8px 0 0; padding-left:18px;">
+                <li>Some live streams block embedding. That’s not fixable; use SWAP or open YT.</li>
+                <li>Supported URLs: watch?v=ID, youtu.be/ID, /live/ID, /embed/ID</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YouTube IFrame API (required for mute/unmute + swapping reliably) -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

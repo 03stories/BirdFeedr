@@ -1,0 +1,28 @@
+{
+  "libraries": [
+    {
+      "id": "full",
+      "name": "Full Library",
+      "items": [
+        { "name": "Big Bear Bald Eagles", "url": "https://www.youtube.com/watch?v=B4-L2nfGcuE" },
+        { "name": "Kākāpō Nest Cam (Rakiura)", "url": "https://www.youtube.com/live/BfGL7A2YgUY" },
+        { "name": "Bird Feeder Cam (Alt)", "url": "https://www.youtube.com/watch?v=Q6zH9xe3Mvc" },
+        { "name": "Fruit Feeder Cam (Alt)", "url": "https://www.youtube.com/watch?v=WtoxxHADnGk" },
+        { "name": "Bird Bath Cam (Alt)", "url": "https://www.youtube.com/watch?v=nb28tMzu0hQ" },
+        { "name": "Forest Feeder Cam (Alt)", "url": "https://www.youtube.com/watch?v=MrLVxFR1IbI" },
+        { "name": "Live Bird Cam (Alt)", "url": "https://www.youtube.com/watch?v=4kRzwJXaeIM" },
+        { "name": "Eagle Cam (Alt)", "url": "https://www.youtube.com/watch?v=y9t1g8Ike6g" }
+      ]
+    },
+    {
+      "id": "curated",
+      "name": "Curated Picks",
+      "items": [
+        { "name": "Big Bear Bald Eagles", "url": "https://www.youtube.com/watch?v=B4-L2nfGcuE" },
+        { "name": "Kākāpō Nest Cam (Rakiura)", "url": "https://www.youtube.com/live/BfGL7A2YgUY" },
+        { "name": "Bird Feeder Cam (Alt)", "url": "https://www.youtube.com/watch?v=Q6zH9xe3Mvc" },
+        { "name": "Fruit Feeder Cam (Alt)", "url": "https://www.youtube.com/watch?v=WtoxxHADnGk" }
+      ]
+    }
+  ]
+}
