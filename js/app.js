@@ -145,15 +145,26 @@ let ytReady = false;
 
 // Layout
 function applyGridLayout(count){
+  const isMobile = window.matchMedia('(max-width: 920px)').matches;
+  if (isMobile) {
+    grid.style.gridTemplateColumns = '1fr';
+    grid.style.gridTemplateRows = '';
+    grid.style.gridAutoRows = 'auto';
+    // Allow the page to scroll naturally on small screens.
+    document.body.style.overflow = 'auto';
+    grid.style.height = 'auto';
+    return;
+  }
+
   let cols;
   if (count === 2 || count === 4) cols = 2;
   else cols = 4;
   const rows = Math.ceil(count / cols);
   grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
   grid.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`;
+  grid.style.gridAutoRows = '';
   // Keep the grid filling the viewport in both directions.
   document.body.style.overflow = 'hidden';
-  document.querySelector('main').style.height = 'calc(100% - 62px)';
   grid.style.height = '100%';
 }
 
