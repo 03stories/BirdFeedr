@@ -119,6 +119,8 @@ const fitToggleBtn = document.getElementById('fitToggle');
 const openLibraryBtn = document.getElementById('openLibrary');
 const closeLibraryBtn = document.getElementById('closeLibrary');
 const modalBackdrop = document.getElementById('modalBackdrop');
+const fullBackdrop = document.getElementById('fullBackdrop');
+const fullStage = document.getElementById('fullStage');
 const libraryList = document.getElementById('libraryList');
 const builtinLibrarySel = document.getElementById('builtinLibrary');
 const loadLibraryBtn = document.getElementById('loadLibrary');
@@ -170,6 +172,92 @@ function applyGridLayout(count){
 
 function ytWatchLink(id){
   return `https://www.youtube.com/watch?v=${id}`;
+}
+
+let fullTile = null;
+let fullPlaceholder = null;
+function openFullscreen(t){
+  if (!t?.tileEl || fullTile) return;
+  fullTile = t;
+
+  const first = t.tileEl.getBoundingClientRect();
+  fullPlaceholder = document.createElement('div');
+  fullPlaceholder.className = 'tile-placeholder';
+  fullPlaceholder.style.height = `${first.height}px`;
+  fullPlaceholder.style.width = `${first.width}px`;
+  t.tileEl.parentNode.insertBefore(fullPlaceholder, t.tileEl);
+
+  fullBackdrop.classList.add('open');
+  fullBackdrop.setAttribute('aria-hidden', 'false');
+
+  fullStage.appendChild(t.tileEl);
+  t.tileEl.classList.add('fullscreen');
+
+  const last = t.tileEl.getBoundingClientRect();
+  const dx = first.left - last.left;
+  const dy = first.top - last.top;
+  const sx = first.width / last.width;
+  const sy = first.height / last.height;
+
+  t.tileEl.style.transformOrigin = 'top left';
+  t.tileEl.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+  t.tileEl.style.transition = 'transform 220ms ease';
+  requestAnimationFrame(()=>{
+    t.tileEl.style.transform = 'translate(0, 0) scale(1, 1)';
+  });
+
+  // Kick playback with a user gesture
+  try { t.player?.playVideo?.(); } catch {}
+}
+
+function closeFullscreen(){
+  if (!fullTile) return;
+  const tileEl = fullTile.tileEl;
+  const first = tileEl.getBoundingClientRect();
+
+  fullPlaceholder.parentNode.insertBefore(tileEl, fullPlaceholder);
+  tileEl.classList.remove('fullscreen');
+
+  const last = tileEl.getBoundingClientRect();
+  const dx = first.left - last.left;
+  const dy = first.top - last.top;
+  const sx = first.width / last.width;
+  const sy = first.height / last.height;
+
+  tileEl.style.transformOrigin = 'top left';
+  tileEl.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+  tileEl.style.transition = 'transform 220ms ease';
+  requestAnimationFrame(()=>{
+    tileEl.style.transform = 'translate(0, 0) scale(1, 1)';
+  });
+
+  const cleanup = ()=>{
+    tileEl.style.transition = '';
+    tileEl.style.transform = '';
+    fullPlaceholder?.remove();
+    fullPlaceholder = null;
+    fullTile = null;
+  };
+  tileEl.addEventListener('transitionend', cleanup, { once: true });
+
+  fullBackdrop.classList.remove('open');
+  fullBackdrop.setAttribute('aria-hidden', 'true');
+}
+
+function addStreamToCustomLibrary(libId, item){
+  const target = CUSTOM_LIBRARIES.find(l => l.id === libId);
+  if (!target) return;
+  if (!item?.id) return;
+  if (target.items.some(s => s.id === item.id)) return;
+  target.items.push({ name: item.name, url: item.url, id: item.id });
+  saveCustomLibraries();
+  if (ACTIVE_SOURCE?.type === 'custom' && ACTIVE_SOURCE.id === libId) {
+    LIB = target.items.slice();
+    saveLibrary(LIB);
+    renderLibrary();
+    updateAllSelects();
+    if (ytReady) initPlayers();
+  }
 }
 
 function makeTile(i){
@@ -229,6 +317,16 @@ function makeTile(i){
   swapBtn.className = 'tileBtn';
   swapBtn.textContent = 'SWAP';
 
+  const starSelect = document.createElement('select');
+  starSelect.className = 'tileSelect';
+  starSelect.setAttribute('aria-label', 'Add to custom library');
+
+  const fullBtn = document.createElement('button');
+  fullBtn.type = 'button';
+  fullBtn.className = 'tileBtn iconBtn';
+  fullBtn.setAttribute('aria-label', 'Fullscreen');
+  fullBtn.innerHTML = '<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9V4h5v2H6v3H4zm14 0V6h-3V4h5v5h-2zm-9 11H4v-5h2v3h3v2zm11-5v5h-5v-2h3v-3h2z\"/></svg>';
+
   const pickSelect = document.createElement('select');
   pickSelect.className = 'tileSelect';
   pickSelect.setAttribute('aria-label', 'Pick stream');
@@ -245,6 +343,8 @@ function makeTile(i){
   ytA.textContent = 'YT';
 
   actions.appendChild(swapBtn);
+  actions.appendChild(starSelect);
+  actions.appendChild(fullBtn);
   actions.appendChild(pickSelect);
   actions.appendChild(muteBtn);
   actions.appendChild(ytA);
@@ -283,7 +383,7 @@ function makeTile(i){
 
   const nameEl = badge.querySelector(`#name-${i}`);
 
-  return { tileEl: tile, nameEl, playerHostId: hostId, swapBtn, pickSelect, muteBtn, ytA, plate, camLabel: cam };
+  return { tileEl: tile, nameEl, playerHostId: hostId, swapBtn, starSelect, fullBtn, pickSelect, muteBtn, ytA, plate, camLabel: cam };
 }
 
 function setTileLabel(t, libIndex){
@@ -311,6 +411,33 @@ function populateTileSelect(t){
 
 function updateAllSelects(){
   tiles.forEach((t)=>populateTileSelect(t));
+}
+
+function populateStarSelect(t){
+  const sel = t.starSelect;
+  sel.innerHTML = '';
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = 'ADD →';
+  sel.appendChild(placeholder);
+
+  if (!CUSTOM_LIBRARIES.length) {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = 'No custom libraries';
+    sel.appendChild(opt);
+    sel.disabled = true;
+    return;
+  }
+
+  CUSTOM_LIBRARIES.forEach((lib)=>{
+    const opt = document.createElement('option');
+    opt.value = lib.id;
+    opt.textContent = lib.name;
+    sel.appendChild(opt);
+  });
+  sel.disabled = false;
+  sel.value = '';
 }
 
 function renderBuiltinLibraries(){
@@ -373,6 +500,7 @@ function renderCustomLibraries(){
     customLibrarySel.disabled = true;
     if (loadCustomLibraryBtn) loadCustomLibraryBtn.disabled = true;
     if (deleteCustomLibraryBtn) deleteCustomLibraryBtn.disabled = true;
+    tiles.forEach((t)=>populateStarSelect(t));
     return;
   }
   CUSTOM_LIBRARIES.forEach((lib)=>{
@@ -388,6 +516,7 @@ function renderCustomLibraries(){
   if (ACTIVE_SOURCE?.type === 'custom') {
     customLibrarySel.value = ACTIVE_SOURCE.id;
   }
+  tiles.forEach((t)=>populateStarSelect(t));
 }
 
 function showError(t, msg){
@@ -456,6 +585,19 @@ function rebuildGrid(count){
       toggleMute(t);
     });
 
+    t.starSelect.addEventListener('change', ()=>{
+      const id = t.starSelect.value;
+      if (!id) return;
+      const item = LIB[t.libIndex];
+      addStreamToCustomLibrary(id, item);
+      t.starSelect.value = '';
+    });
+
+    t.fullBtn.addEventListener('click', (e)=>{
+      e.preventDefault(); e.stopPropagation();
+      openFullscreen(t);
+    });
+
     t.pickSelect.addEventListener('change', ()=>{
       const idx = Number(t.pickSelect.value);
       if (!Number.isFinite(idx)) return;
@@ -487,6 +629,7 @@ function rebuildGrid(count){
     grid.appendChild(t.tileEl);
     tiles.push(t);
     populateTileSelect(t);
+    populateStarSelect(t);
   }
 
   if (ytReady) initPlayers();
@@ -708,7 +851,7 @@ function renderLibrary(){
 }
 
 function openLibrary(){
-  modalBackdrop.style.display = 'flex';
+  modalBackdrop.classList.add('open');
   modalBackdrop.setAttribute('aria-hidden', 'false');
   renderBuiltinLibraries();
   renderCustomLibraries();
@@ -716,7 +859,7 @@ function openLibrary(){
 }
 
 function closeLibrary(){
-  modalBackdrop.style.display = 'none';
+  modalBackdrop.classList.remove('open');
   modalBackdrop.setAttribute('aria-hidden', 'true');
 }
 
@@ -724,6 +867,12 @@ openLibraryBtn.addEventListener('click', openLibrary);
 closeLibraryBtn.addEventListener('click', closeLibrary);
 modalBackdrop.addEventListener('click', (e)=>{
   if (e.target === modalBackdrop) closeLibrary();
+});
+fullBackdrop.addEventListener('click', (e)=>{
+  if (e.target === fullBackdrop) closeFullscreen();
+});
+document.addEventListener('keydown', (e)=>{
+  if (e.key === 'Escape') closeFullscreen();
 });
 
 loadLibraryBtn.addEventListener('click', ()=>{
@@ -887,7 +1036,7 @@ function showUI(){
 function scheduleHideUI(){
   clearTimeout(uiTimer);
   uiTimer = setTimeout(()=>{
-    if (modalBackdrop.style.display === 'flex') return;
+    if (modalBackdrop.classList.contains('open')) return;
     document.body.classList.add('ui-hidden');
   }, 2500);
 }
