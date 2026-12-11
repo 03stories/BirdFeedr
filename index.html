@@ -148,8 +148,8 @@
     </div>
   </div>
 
-  <!-- YouTube IFrame API (required for mute/unmute + swapping reliably) -->
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <!-- Register BirdFeedr's callback before the YouTube IFrame API loads. -->
   <script src="js/app.js"></script>
+  <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>

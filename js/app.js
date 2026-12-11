@@ -86,8 +86,6 @@ async function loadBuiltinLibraries(){
 }
 
 let LIB = [];
-let libReadyResolve;
-const libReady = new Promise((resolve)=>{ libReadyResolve = resolve; });
 
 let CUSTOM_LIBRARIES = [];
 let ACTIVE_SOURCE = { type: 'builtin', id: null };
@@ -101,7 +99,6 @@ async function initLibrary(){
   const stored = loadLibraryFromStorage();
   LIB = (stored && stored.length) ? stored : DEFAULT_LIBRARY;
   if (!stored && LIB.length) saveLibrary(LIB);
-  libReadyResolve();
 }
 
 // -----------------------------
@@ -731,7 +728,7 @@ function toggleMute(t){
 // YouTube API callback
 window.onYouTubeIframeAPIReady = () => {
   ytReady = true;
-  libReady.then(()=>initPlayers());
+  if (tiles.length) initPlayers();
 };
 
 // -----------------------------
@@ -1022,7 +1019,6 @@ document.documentElement.style.setProperty('--video-opacity', String(Number(inte
 applyFitMode();
 initLibrary().then(()=>{
   rebuildGrid(Number(streamCountSel.value));
-  if (ytReady) initPlayers();
 });
 
 
