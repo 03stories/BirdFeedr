@@ -9,32 +9,32 @@
           "url": "https://www.youtube.com/watch?v=B4-L2nfGcuE"
         },
         {
-          "name": "Kākāpō Nest Cam (Rakiura)",
-          "url": "https://www.youtube.com/live/BfGL7A2YgUY"
+          "name": "Cornell Lab FeederWatch",
+          "url": "https://www.youtube.com/watch?v=x10vL6_47Dw"
         },
         {
-          "name": "Bird Feeder Cam (Alt)",
-          "url": "https://www.youtube.com/watch?v=Q6zH9xe3Mvc"
-        },
-        {
-          "name": "Fruit Feeder Cam (Alt)",
+          "name": "Panama Fruit Feeder",
           "url": "https://www.youtube.com/watch?v=WtoxxHADnGk"
         },
         {
-          "name": "Bird Bath Cam (Alt)",
-          "url": "https://www.youtube.com/watch?v=nb28tMzu0hQ"
+          "name": "Ontario FeederWatch",
+          "url": "https://www.youtube.com/watch?v=wTVDrtShk7Y"
         },
         {
-          "name": "Forest Feeder Cam (Alt)",
-          "url": "https://www.youtube.com/watch?v=MrLVxFR1IbI"
+          "name": "Panama Hummingbird Feeder",
+          "url": "https://www.youtube.com/watch?v=0xFARCdZ3vA"
         },
         {
-          "name": "Live Bird Cam (Alt)",
-          "url": "https://www.youtube.com/watch?v=4kRzwJXaeIM"
-        },
-        {
-          "name": "Eagle Cam (Alt)",
+          "name": "Gettysburg Bird Feeder",
           "url": "https://www.youtube.com/watch?v=y9t1g8Ike6g"
+        },
+        {
+          "name": "Two Harbors Bald Eagles",
+          "url": "https://www.youtube.com/watch?v=E5T2eHM8tcI"
+        },
+        {
+          "name": "Sauces Bald Eagles",
+          "url": "https://www.youtube.com/watch?v=rnTsOesC6hE"
         }
       ]
     },
@@ -47,16 +47,16 @@
           "url": "https://www.youtube.com/watch?v=B4-L2nfGcuE"
         },
         {
-          "name": "Kākāpō Nest Cam (Rakiura)",
-          "url": "https://www.youtube.com/live/BfGL7A2YgUY"
+          "name": "Cornell Lab FeederWatch",
+          "url": "https://www.youtube.com/watch?v=x10vL6_47Dw"
         },
         {
-          "name": "Bird Feeder Cam (Alt)",
-          "url": "https://www.youtube.com/watch?v=Q6zH9xe3Mvc"
-        },
-        {
-          "name": "Fruit Feeder Cam (Alt)",
+          "name": "Panama Fruit Feeder",
           "url": "https://www.youtube.com/watch?v=WtoxxHADnGk"
+        },
+        {
+          "name": "Ontario FeederWatch",
+          "url": "https://www.youtube.com/watch?v=wTVDrtShk7Y"
         }
       ]
     },
@@ -69,130 +69,30 @@
           "url": "https://www.youtube.com/watch?v=B4-L2nfGcuE"
         },
         {
-          "name": "Southwest Florida Eagle Cam",
-          "url": "https://www.youtube.com/watch?v=W0Y2SNbAWBo"
-        },
-        {
-          "name": "Duke Farms Eagle Cam",
-          "url": "https://www.youtube.com/watch?v=TnZGfr_IYl4"
-        },
-        {
-          "name": "ND-LEEF Bald Eagle Cam",
-          "url": "https://www.youtube.com/watch?v=2XcF0aU0ewc"
-        },
-        {
-          "name": "American Eagle Foundation NEFL PTZ Cam 1",
-          "url": "https://www.youtube.com/watch?v=4eMBHKBVkos"
-        },
-        {
-          "name": "Iroquois NWR Bald Eagle Cam",
-          "url": "https://www.youtube.com/watch?v=tOa3f2cS9yc"
-        },
-        {
-          "name": "Two Harbors Eagle Cam",
+          "name": "Two Harbors Bald Eagles",
           "url": "https://www.youtube.com/watch?v=E5T2eHM8tcI"
         },
         {
-          "name": "West End Eagle Cam",
-          "url": "https://www.youtube.com/watch?v=RmmAzrAkKqI"
-        },
-        {
-          "name": "Sauces Eagle Cam (Channel Islands)",
+          "name": "Sauces Bald Eagles",
           "url": "https://www.youtube.com/watch?v=rnTsOesC6hE"
         }
       ]
     },
     {
       "id": "chickens",
-      "name": "Live Chicken Cams",
+      "name": "Chicken Cam Replays",
       "items": [
         {
-          "name": "Tom's Chickens — LIVE 24/7 Chicken Cam (Garden Views)",
+          "name": "Tom's Chickens — Garden Cam (Replay)",
           "url": "https://www.youtube.com/watch?v=4W59wOyibFc"
         },
         {
-          "name": "Tom's Chickens — LIVE 24/7 Chicken Run Cam (4K)",
-          "url": "https://www.youtube.com/watch?v=VdN72GISJMs"
-        },
-
-        {
-          "name": "Mississippi Family Homestead — Live Chicken Coop Cam (All Day)",
-          "url": "https://www.youtube.com/watch?v=iVff5Z67aqs"
-        },
-        {
-          "name": "Mississippi Family Homestead — Chicken Coop Cam LIVE",
-          "url": "https://www.youtube.com/watch?v=7LGUuYLN9QU"
-        },
-        {
-          "name": "Mississippi Family Homestead — LIVE 24/7 4K Silkie Coop Cam",
+          "name": "Mississippi Family Homestead — Silkie Coop (Replay)",
           "url": "https://www.youtube.com/watch?v=lg28zlQJvVw"
         },
         {
-          "name": "Mississippi Family Homestead — LIVE 24/7 4K Chicken Coop Cam (Feed Us Now)",
-          "url": "https://www.youtube.com/watch?v=9ckOhTkPTYk"
-        },
-        {
-          "name": "Mississippi Family Homestead — Live Coop Cam (Alt)",
-          "url": "https://www.youtube.com/watch?v=z8sRo6aAfJc"
-        },
-        {
-          "name": "Mississippi Family Homestead — Chicken Coop Cam (Relaxing Views)",
-          "url": "https://www.youtube.com/watch?v=jnepXXK9IyU"
-        },
-
-        {
-          "name": "Calm Coop Watch — LIVE 24/7 Chicken Coop Cam (Day & Night)",
-          "url": "https://www.youtube.com/watch?v=3sBfDiFp9DM"
-        },
-        {
-          "name": "Happy Chicken Cam — Georgia (24/7)",
-          "url": "https://www.youtube.com/watch?v=ro6vjPXFOUI"
-        },
-
-        {
-          "name": "Indiana Backyard Chickens — LIVE 24/7 HD",
+          "name": "Indiana Backyard Chickens (Replay)",
           "url": "https://www.youtube.com/watch?v=n6jpydsm210"
-        },
-
-        {
-          "name": "Achterhoek Chicken Party — Live Chicken Coop (Netherlands)",
-          "url": "https://www.youtube.com/@mrbrick-ki5zd/live"
-        },
-        {
-          "name": "Fitzgerald Chicken Cam — Live",
-          "url": "https://www.youtube.com/@fitzgeraldchickencam2652/live"
-        },
-
-        {
-          "name": "Hühner LIVE Webcam (German Chicken Cam)",
-          "url": "https://www.youtube.com/watch?v=ktAVEx19eB0"
-        },
-
-        {
-          "name": "The Smart Coop — Live Chicken Cam",
-          "url": "https://www.youtube.com/watch?v=xqektv7GpP4"
-        },
-        {
-          "name": "Homestead Chicken Coop Cam (Multi-angle)",
-          "url": "https://www.youtube.com/watch?v=_-5m9Qk7-68"
-        },
-        {
-          "name": "The Coop — Live Webcam (Chicken Coop)",
-          "url": "https://www.youtube.com/watch?v=_XpEkGF3q1Q"
-        },
-
-        {
-          "name": "Chicken Barn — Farm Sanctuary (Explore.org)",
-          "url": "https://explore.org/livecams/members/zarah/turkey-barn-farm-sanctuary"
-        },
-        {
-          "name": "Chicken Barn — Farm Sanctuary (YouTube)",
-          "url": "https://www.youtube.com/watch?v=3bf1JDW_50k"
-        },
-
-        {
-          "name": "Chicken Coop Night Cam — ASMR Silkie Chickens Sleeping",
-          "url": "https://www.youtube.com/watch?v=CSv34NCq5VA"
         }
       ]
     },
@@ -201,57 +101,12 @@
       "name": "Florida Manatee Live Cams",
       "items": [
         {
-          "name": "Blue Spring Manatee Cam (Underwater) — YouTube",
-          "url": "https://www.youtube.com/watch?v=h2GA3zrYeA0"
-        },
-        {
-          "name": "Blue Spring Manatee Cam (Above Water) — YouTube",
-          "url": "https://www.youtube.com/watch?v=FbbHB9ka8Yg"
-        },
-        {
-          "name": "Blue Spring Manatee Camera (Alt) — YouTube",
-          "url": "https://www.youtube.com/watch?v=yiyM03_I6pA"
-        },
-        {
-          "name": "Blue Spring Manatee Camera (Alt 2) — YouTube",
-          "url": "https://www.youtube.com/watch?v=DUnrUmMCkNg"
-        },
-
-        {
-          "name": "Homosassa Springs Manatee Cam (Underwater) — YouTube",
+          "name": "Homosassa Springs Manatee Cam — Underwater",
           "url": "https://www.youtube.com/watch?v=Fz6sl9YJZE0"
         },
         {
-          "name": "Homosassa Springs Manatee Webcam (Official page)",
-          "url": "https://www.floridastateparks.org/learn/webcam-watch-manatees-swim"
-        },
-
-        {
-          "name": "Silver Springs Underwater Manatee Cam (180°) — YouTube",
-          "url": "https://www.youtube.com/watch?v=zPqPFZMGTF8"
-        },
-
-        {
-          "name": "Manatee Lagoon Live Cam — YouTube",
-          "url": "https://www.youtube.com/watch?v=mGLjkVRRkHs"
-        },
-        {
-          "name": "Manatee Lagoon Cam (Official page)",
-          "url": "https://visitmanateelagoon.com/manatee-cam/"
-        },
-
-        {
-          "name": "Blue Spring Manatee Cam (Underwater) — Explore.org",
-          "url": "https://explore.org/livecams/save-the-manatee/manatee-cam-under-water"
-        },
-        {
-          "name": "Blue Spring Manatee Cam (Above Water) — Explore.org",
-          "url": "https://explore.org/livecams/oceans/manatee-cam-above-water"
-        },
-
-        {
-          "name": "TECO Manatee Viewing Center Webcams (Official page)",
-          "url": "https://www.tampaelectric.com/manatee/"
+          "name": "Silver Springs Manatee Cam — Above Water",
+          "url": "https://www.youtube.com/watch?v=jxnehowX-9Y"
         }
       ]
     }
